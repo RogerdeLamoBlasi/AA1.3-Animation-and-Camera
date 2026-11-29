@@ -1,4 +1,3 @@
-
 using UnityEngine;
 
 [RequireComponent(typeof(Animator))]
@@ -39,6 +38,27 @@ public class CharacterAnimator : MonoBehaviour
         FixLookat();
 
         gunPivot.LookAt(lookat);
+    }
+
+    private void OnAnimatorIK(int layerIndex)
+    {
+        // Cabeza
+        anim.SetLookAtWeight(1f);
+        anim.SetLookAtPosition(lookat);
+
+        // Mano derecha
+        anim.SetIKPositionWeight(AvatarIKGoal.RightHand, 1);
+        anim.SetIKRotationWeight(AvatarIKGoal.RightHand, 1);
+
+        anim.SetIKPosition(AvatarIKGoal.RightHand, gunRightHand.position);
+        anim.SetIKRotation(AvatarIKGoal.RightHand, gunRightHand.rotation);
+
+        // Mano izquierda
+        anim.SetIKPositionWeight(AvatarIKGoal.LeftHand, 1);
+        anim.SetIKRotationWeight(AvatarIKGoal.LeftHand, 1);
+
+        anim.SetIKPosition(AvatarIKGoal.LeftHand, gunLeftHand.position);
+        anim.SetIKRotation(AvatarIKGoal.LeftHand, gunLeftHand.rotation);
     }
 
     private void FixLookat()
