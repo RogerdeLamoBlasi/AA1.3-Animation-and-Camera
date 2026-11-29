@@ -6877,9 +6877,14 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: c684167c7305fe44a89db51d0779d7ce, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  follow: {fileID: 1333676856}
+  target: {fileID: 0}
   offset: {x: 0, y: 0, z: 0}
-  followSpeed: -1
+  speed: 5
+  radius: 0.3
+  layers:
+    serializedVersion: 2
+    m_Bits: 0
+  aimOffset: 0.3
 --- !u!1 &782628375
 GameObject:
   m_ObjectHideFlags: 0
@@ -9146,11 +9151,11 @@ GameObject:
   m_Component:
   - component: {fileID: 963194228}
   - component: {fileID: 963194227}
+  - component: {fileID: 963194232}
   - component: {fileID: 963194226}
   - component: {fileID: 963194230}
   - component: {fileID: 963194229}
   - component: {fileID: 963194231}
-  - component: {fileID: 963194232}
   m_Layer: 0
   m_Name: Main Camera
   m_TagString: MainCamera
@@ -9337,9 +9342,14 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: c684167c7305fe44a89db51d0779d7ce, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ObjectFollower
-  follow: {fileID: 2120384275}
-  offset: {x: 0, y: 1, z: -4}
-  followSpeed: -1
+  target: {fileID: 2120384275}
+  offset: {x: 0.65, y: 1, z: -3.5}
+  speed: 5
+  radius: 0.3
+  layers:
+    serializedVersion: 2
+    m_Bits: 1
+  aimOffset: 0.3
 --- !u!1 &1050062902
 GameObject:
   m_ObjectHideFlags: 0
@@ -12306,11 +12316,6 @@ MeshFilter:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1285958995}
   m_Mesh: {fileID: 10202, guid: 0000000000000000e000000000000000, type: 0}
---- !u!4 &1333676856 stripped
-Transform:
-  m_CorrespondingSourceObject: {fileID: 7078722787440015773, guid: ae97368b69385924baec8e613078128f, type: 3}
-  m_PrefabInstance: {fileID: 1229651431}
-  m_PrefabAsset: {fileID: 0}
 --- !u!1 &1336442460
 GameObject:
   m_ObjectHideFlags: 0
@@ -17010,6 +17015,13 @@ MonoBehaviour:
       m_Calls: []
   firePoint: {fileID: 545399007}
   bullet: {fileID: 3810806582412894877, guid: 257a5f3f12dfce4478c4a8f4b960e1d2, type: 3}
+  cam: {fileID: 963194227}
+  canvas: {fileID: 782628379}
+  mira: {fileID: 1591535079}
+  capas:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  distancia: 100
   positionRecover: 15
   rotationRecover: 20
   knockbackPosition: {x: 0.01, y: 0.1, z: -0.2}

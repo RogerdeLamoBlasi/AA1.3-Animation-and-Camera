@@ -2,49 +2,51 @@ using UnityEngine;
 
 public class ObjectFollower : MonoBehaviour
 {
-    public Transform follow;
+    public Transform target;
     public Vector3 offset = new Vector3(0.65f, 0f, -3.5f);
-    public float followSpeed = 5;
-    public float sphereRadius = 0.3f;
-    public LayerMask collisionLayers;
-    public float aimRightOffset = 0.3f;
+    public float speed = 5;
+    public float radius = 0.3f;
+    public LayerMask layers;
+    public float aimOffset = 0.3f;
 
     void LateUpdate()
     {
-        if (follow == null)
+        if (target == null)
             return;
 
-        Vector3 targetPosition = follow.position
-                               + follow.right * offset.x
-                               + follow.up * offset.y
-                               + follow.forward * offset.z;
+        Vector3 position = target.position
+                         + target.right * offset.x
+                         + target.up * offset.y
+                         + target.forward * offset.z;
 
-        Vector3 direction = targetPosition - follow.position;
+        Vector3 direction = position - target.position;
         float distance = direction.magnitude;
 
         RaycastHit hit;
 
         if (Physics.SphereCast(
-            follow.position,
-            sphereRadius,
+            target.position,
+            radius,
             direction.normalized,
             out hit,
             distance,
-            collisionLayers))
+            layers))
         {
-            float correctedDistance = Mathf.Max(hit.distance - sphereRadius, 0);
-            transform.position = follow.position
-                               + direction.normalized * correctedDistance;
+            float newDistance = Mathf.Max(hit.distance - radius, 0);
+
+            transform.position = target.position
+                               + direction.normalized * newDistance;
         }
         else
         {
             transform.position = Vector3.Lerp(
                 transform.position,
-                targetPosition,
-                followSpeed * Time.deltaTime
+                position,
+                speed * Time.deltaTime
             );
         }
-        Vector3 aimTarget = follow.position + follow.right * aimRightOffset;
-        transform.LookAt(aimTarget);
+
+        Vector3 lookTarget = target.position + target.right * aimOffset;
+        transform.LookAt(lookTarget);
     }
 }

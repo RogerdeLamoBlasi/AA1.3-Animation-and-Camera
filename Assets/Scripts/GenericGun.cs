@@ -16,6 +16,11 @@ public class GenericGun : MonoBehaviour
     public UnityEvent onFire;
     public Transform firePoint;
     public GameObject bullet;
+    public Camera cam;
+    public Canvas canvas;
+    public RectTransform mira;
+    public LayerMask capas;
+    public float distancia = 100;
     [Header("Animation")]
     public float positionRecover;
     public float rotationRecover;
@@ -33,6 +38,53 @@ public class GenericGun : MonoBehaviour
     {
         transform.localPosition = Vector3.Lerp(transform.localPosition, originalPosition, positionRecover * Time.deltaTime);
         transform.localRotation = Quaternion.Lerp(transform.localRotation, originalRotation, rotationRecover * Time.deltaTime);
+
+        ActualizarMira();
+    }
+    void ActualizarMira()
+    {
+        if (firePoint == null || cam == null || canvas == null || mira == null)
+            return;
+        Debug.DrawRay(firePoint.position, firePoint.forward * distancia, Color.red);
+
+        RaycastHit hit;
+
+        Vector3 posicion = firePoint.position + firePoint.forward * distancia;
+
+        if (Physics.Raycast(firePoint.position, firePoint.forward, out hit, distancia, capas))
+        {
+            posicion = hit.point;
+        }
+
+        Vector3 posicionPantalla = cam.WorldToScreenPoint(posicion);
+
+        if (posicionPantalla.z <= 0)
+        {
+            mira.gameObject.SetActive(false);
+            return;
+        }
+
+        mira.gameObject.SetActive(true);
+
+        RectTransform padre = mira.parent as RectTransform;
+
+        if (padre == null)
+            return;
+
+        Camera camUI = canvas.renderMode == RenderMode.ScreenSpaceOverlay
+            ? null
+            : canvas.worldCamera;
+
+        Vector2 posicionLocal;
+
+        if (RectTransformUtility.ScreenPointToLocalPointInRectangle(
+            padre,
+            posicionPantalla,
+            camUI,
+            out posicionLocal))
+        {
+            mira.anchoredPosition = posicionLocal;
+        }
     }
     public void Fire()
     {
