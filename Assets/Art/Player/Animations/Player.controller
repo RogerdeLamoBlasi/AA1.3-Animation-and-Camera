@@ -174,15 +174,15 @@ BlendTree:
     m_DirectBlendParameter: Forward
     m_Mirror: 0
   - serializedVersion: 2
-    m_Motion: {fileID: -203655887218126122, guid: f37f6f714b993794795578b4dce71c00, type: 3}
-    m_Threshold: 1
+    m_Motion: {fileID: -203655887218126122, guid: 5f5cfb8ee2e672944bac27dae5ee0aca, type: 3}
+    m_Threshold: 3
     m_Position: {x: 0, y: 0}
     m_TimeScale: 1
     m_CycleOffset: 0
     m_DirectBlendParameter: Forward
     m_Mirror: 0
   - serializedVersion: 2
-    m_Motion: {fileID: -203655887218126122, guid: 5f5cfb8ee2e672944bac27dae5ee0aca, type: 3}
+    m_Motion: {fileID: -203655887218126122, guid: f37f6f714b993794795578b4dce71c00, type: 3}
     m_Threshold: 6
     m_Position: {x: 0, y: 0}
     m_TimeScale: 1
