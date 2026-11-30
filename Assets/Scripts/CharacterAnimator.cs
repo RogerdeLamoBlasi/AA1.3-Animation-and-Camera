@@ -31,7 +31,7 @@ public class CharacterAnimator : MonoBehaviour
     {
         anim.SetFloat("Sideways", cm.velocity.x);
         anim.SetFloat("Upwards", cm.velocity.y);
-        anim.SetFloat("Forward", cm.velocity.magnitude);
+        anim.SetFloat("Forward", cm.velocity.z);
         anim.SetFloat("Rotation", cm.velocityAngular * rotationScale);
         anim.SetBool("Grounded", gd.grounded);
 

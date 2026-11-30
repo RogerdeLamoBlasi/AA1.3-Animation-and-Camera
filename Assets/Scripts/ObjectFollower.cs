@@ -57,8 +57,6 @@ public class ObjectFollower : MonoBehaviour
             pitch -= mouseDelta.y * sensitivity * Time.deltaTime;
 
             pitch = Mathf.Clamp(pitch, minPitch, maxPitch);
-
-            player.rotation = Quaternion.Euler(0f, yaw, 0f);
         }
     }
 
