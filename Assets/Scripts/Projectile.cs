@@ -1,3 +1,4 @@
+
 using UnityEngine;
 
 [DisallowMultipleComponent]
@@ -10,14 +11,22 @@ public class Projectile : MonoBehaviour
     public LayerMask layers;
     public float collisionForceMultiplier = 2f;
     public float radius = .1f;
+    public GameObject bulletHole;
     [HideInInspector]
     public Rigidbody rb;
 
     Vector3 lastPos;
+
     void Start()
     {
         rb = GetComponent<Rigidbody>();
-        rb.AddRelativeForce(new Vector3(Random.Range(forceMin.x, forceMax.x), Random.Range(forceMin.y, forceMax.y), Random.Range(forceMin.z, forceMax.z)));
+        rb.collisionDetectionMode = CollisionDetectionMode.ContinuousDynamic;
+        rb.AddRelativeForce(new Vector3(
+        Random.Range(forceMin.x, forceMax.x),
+        Random.Range(forceMin.y, forceMax.y),
+        Random.Range(forceMin.z, forceMax.z)
+    ), ForceMode.Impulse);
+
         Destroy(gameObject, disappearTime);
         lastPos = transform.position;
         transform.parent = null;
@@ -27,15 +36,24 @@ public class Projectile : MonoBehaviour
     {
         Vector3 dir = transform.position - lastPos;
 
-        Debug.DrawRay(lastPos, dir, Color.blue, disappearTime);
-
-        RaycastHit hit;
-
-        if (Physics.SphereCast(lastPos, radius, dir, out hit, dir.magnitude, layers))
+        if (dir.sqrMagnitude > 0.000001f)
         {
-            Hitted(hit);
-        }
+            RaycastHit hit;
 
+            if (Physics.SphereCast(
+                lastPos,
+                radius,
+                dir.normalized,
+                out hit,
+                dir.magnitude + radius,
+                layers,
+                QueryTriggerInteraction.Ignore
+            ))
+            {
+                Hitted(hit);
+                return;
+            }
+        }
         lastPos = transform.position;
     }
 
@@ -43,7 +61,20 @@ public class Projectile : MonoBehaviour
     {
         if (hit.rigidbody)
         {
-            hit.rigidbody.AddForceAtPosition(rb.linearVelocity * rb.mass * collisionForceMultiplier, this.transform.position);
+            hit.rigidbody.AddForceAtPosition(
+                rb.linearVelocity * rb.mass * collisionForceMultiplier,
+                hit.point
+            );
+        }
+
+        if (bulletHole != null)
+        {
+            GameObject hole = Instantiate(
+                bulletHole,
+                hit.point,
+                Quaternion.LookRotation(hit.normal)
+            );
+            Destroy(hole, 10f);
         }
         Destroy(gameObject);
     }
