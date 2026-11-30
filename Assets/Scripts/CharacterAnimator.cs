@@ -31,7 +31,7 @@ public class CharacterAnimator : MonoBehaviour
     {
         anim.SetFloat("Sideways", cm.velocity.x);
         anim.SetFloat("Upwards", cm.velocity.y);
-        anim.SetFloat("Forward", cm.velocity.z);
+        anim.SetFloat("Forward", cm.velocity.magnitude);
         anim.SetFloat("Rotation", cm.velocityAngular * rotationScale);
         anim.SetBool("Grounded", gd.grounded);
 
@@ -43,7 +43,7 @@ public class CharacterAnimator : MonoBehaviour
     private void OnAnimatorIK(int layerIndex)
     {
         // Cabeza
-        anim.SetLookAtWeight(1f);
+        anim.SetLookAtWeight(1);
         anim.SetLookAtPosition(lookat);
 
         // Mano derecha
